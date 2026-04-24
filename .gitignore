@@ -1,0 +1,22 @@
+﻿
+Python virtual env
+.venv/
+.venv_new/
+
+Python cache
+pycache/
+*.pyc
+*.pyo
+*.pyd
+
+App runtime data
+data/uploads/
+data/outputs/
+
+Local generated samples
+testmd_en.md
+
+OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

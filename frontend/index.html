@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>离线合同翻译台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <main class="shell">
+    <header class="hero">
+      <p class="kicker">OFFLINE ONLY</p>
+      <h1>文档翻译工作台</h1>
+      <p class="subtitle">上传 md/docx，保持本地处理，不经过云端 API。</p>
+    </header>
+
+    <section class="panel uploader">
+      <label class="upload-label">选择文件</label>
+      <div class="file-picker">
+        <input id="fileInput" type="file" accept=".md,.docx" />
+        <label for="fileInput" class="file-trigger">选择 md/docx 文件</label>
+        <p class="file-meta">支持本地离线翻译，推荐单文件小于 20MB</p>
+      </div>
+      <button id="createBtn" class="btn">创建任务</button>
+      <p id="picked" class="hint">尚未选择文件</p>
+    </section>
+
+    <section class="panel actions">
+      <button id="startBtn" class="btn btn-accent" disabled>开始翻译</button>
+      <button id="refreshBtn" class="btn" disabled>刷新状态</button>
+      <a id="downloadBtn" class="btn btn-download disabled" aria-disabled="true">下载结果</a>
+    </section>
+
+    <section class="panel status">
+      <div class="status-row">
+        <span>任务 ID</span><strong id="taskId">-</strong>
+      </div>
+      <div class="status-row">
+        <span>状态</span><strong id="taskStatus">-</strong>
+      </div>
+      <div class="status-row">
+        <span>进度</span><strong id="taskProgress">0%</strong>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <p id="taskMessage" class="hint">等待创建任务</p>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
